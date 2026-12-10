@@ -1,31 +1,15 @@
 {% if form.non_field_errors %}
-    <div class="alert alert-danger">
-        {{ form.non_field_errors }}
-    </div>
+<div class="alert alert-danger" role="alert">{{ form.non_field_errors }}</div>
 {% endif %}
-
 {% for field in form %}
-    <div class="mb-3">
-        {% if field.field.widget.input_type == "checkbox" %}
-            <div class="form-check">
-                {{ field }}
-                <label class="form-check-label" for="{{ field.id_for_label }}">
-                    {{ field.label }}
-                </label>
-            </div>
-        {% else %}
-            <label class="form-label" for="{{ field.id_for_label }}">
-                {{ field.label }}
-            </label>
-            {{ field }}
-        {% endif %}
-
-        {% if field.help_text %}
-            <div class="form-text">{{ field.help_text }}</div>
-        {% endif %}
-
-        {% for error in field.errors %}
-            <div class="text-danger small">{{ error }}</div>
-        {% endfor %}
-    </div>
+<div class="field-group">
+    {% if field.field.widget.input_type == "checkbox" %}
+    <label class="priority-field" for="{{ field.id_for_label }}">{{ field }}<span><strong>{{ field.label }}</strong><small>Destaca esta tarea entre tus pendientes.</small></span></label>
+    {% else %}
+    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required" aria-label="obligatorio"> *</span>{% endif %}</label>
+    {{ field }}
+    {% endif %}
+    {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+    {% for error in field.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+</div>
 {% endfor %}

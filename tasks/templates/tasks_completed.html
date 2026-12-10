@@ -1,35 +1,19 @@
 {% extends "base.html" %}
-
-{% block title %}Tareas completadas{% endblock %}
-
+{% block title %}Completadas · Gestor de tareas{% endblock %}
 {% block content %}
-<h1>Tareas completadas</h1>
-<p class="text-secondary mb-4">
-    Usuario: {{ user.username }}
-</p>
-
-<div class="list-group">
+<div class="page-heading"><div><p class="eyebrow">MIS TAREAS</p><h1>Completadas <span class="total-count">{{ tareas|length }}</span></h1><p class="subtitle">Aquí están las tareas que ya terminaste.</p></div><a class="btn btn-primary" href="{% url 'crear_tarea' %}"><span aria-hidden="true">＋</span> Nueva tarea</a></div>
+<section class="task-panel" aria-label="Listado de tareas">
+    <div class="panel-bar"><div class="list-tabs"><a class="" href="{% url 'tareas' %}">Pendientes</a><a class="selected" href="{% url 'tareas_completadas' %}">Completadas</a></div><span class="panel-owner">{{ user.username }}</span></div>
+    {% if tareas %}<div class="table-heading"><span>TAREA</span><span>ESTADO</span><span>FINALIZACIÓN</span><span></span></div>{% endif %}
     {% for tarea in tareas %}
-        <a href="{% url 'detalle_tarea' tarea.id %}"
-           class="list-group-item list-group-item-action p-4">
-
-            <div class="d-flex flex-wrap align-items-center gap-2">
-                <h2 class="h5 mb-0">{{ tarea.title }}</h2>
-                <span class="badge text-bg-success">Completada</span>
-            </div>
-
-            <p class="text-secondary mt-2">
-                {{ tarea.description|default:"Sin descripción" }}
-            </p>
-
-            <small class="text-secondary">
-                Completada el {{ tarea.datecompleted|date:"d/m/Y H:i" }}
-            </small>
-        </a>
+    <a class="task-item" href="{% url 'detalle_tarea' tarea.id %}">
+        <div class="task-main"><span class="status-symbol done" aria-hidden="true">✓</span><div class="task-description"><h2>{{ tarea.title }}{% if tarea.important %}<span class="priority">Importante</span>{% endif %}</h2><p>{{ tarea.description|default:"Sin descripción"|truncatechars:130 }}</p></div></div>
+        <span class="state-label done">Completada</span>
+        <time class="task-date">{{ tarea.datecompleted|date:"d/m/Y" }}</time><span class="item-arrow" aria-hidden="true">↗</span>
+    </a>
     {% empty %}
-        <div class="alert alert-info">
-            Todavía no tienes tareas completadas.
-        </div>
+    <div class="empty-state"><span class="empty-symbol" aria-hidden="true">✓</span><h2>Todavía no hay tareas completadas</h2><p>Cuando termines una tarea, la encontrarás aquí.</p><a class="btn btn-outline-secondary" href="{% url 'crear_tarea' %}">Crear una tarea</a></div>
     {% endfor %}
-</div>
+    <div class="panel-foot">{{ tareas|length }} tarea{{ tareas|length|pluralize:"s" }} en esta lista</div>
+</section>
 {% endblock %}

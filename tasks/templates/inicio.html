@@ -1,29 +1,31 @@
 {% extends "base.html" %}
-
-{% block title %}Inicio | Gestor de tareas{% endblock %}
-
+{% block title %}Inicio · Gestor de tareas{% endblock %}
 {% block content %}
-<section class="bg-white p-5 rounded shadow-sm">
-    <h1 class="display-5">Organiza tus tareas</h1>
-
-    {% if user.is_authenticated %}
-        <p class="lead">Bienvenido, {{ user.username }}.</p>
-        <p>Consulta tus pendientes y registra lo que necesitas hacer.</p>
-
-        <a class="btn btn-primary" href="{% url 'tareas' %}">
-            Ver mis tareas
-        </a>
-    {% else %}
-        <p class="lead">
-            Crea una cuenta para administrar tus tareas pendientes y completadas.
-        </p>
-
-        <a class="btn btn-primary" href="{% url 'registro' %}">
-            Crear cuenta
-        </a>
-        <a class="btn btn-outline-secondary" href="{% url 'iniciar_sesion' %}">
-            Iniciar sesión
-        </a>
-    {% endif %}
+<section class="welcome">
+    <div class="welcome-copy">
+        <p class="eyebrow">ORGANIZACIÓN PERSONAL</p>
+        {% if user.is_authenticated %}
+        <h1>Hola, {{ user.username }}.<br><span>¿Por dónde empezamos?</span></h1>
+        <p class="intro">Revisa tus pendientes, actualiza tus tareas y consulta lo que ya has completado.</p>
+        <div class="button-group"><a class="btn btn-primary" href="{% url 'tareas' %}">Ver mis pendientes <span aria-hidden="true">↗</span></a><a class="btn btn-outline-secondary" href="{% url 'crear_tarea' %}">Crear tarea</a></div>
+        {% else %}
+        <h1>Tus tareas,<br><span>en orden.</span></h1>
+        <p class="intro">Un lugar para guardar tus pendientes, elegir qué es importante y seguir tu avance.</p>
+        <div class="button-group"><a class="btn btn-primary" href="{% url 'registro' %}">Crear mi cuenta <span aria-hidden="true">↗</span></a><a class="btn btn-outline-secondary" href="{% url 'iniciar_sesion' %}">Iniciar sesión</a></div>
+        {% endif %}
+        <p class="welcome-note"><span aria-hidden="true">◌</span> Cada cuenta tiene su propia lista de tareas.</p>
+    </div>
+    <div class="workflow">
+        <div class="workflow-label">UNA FORMA SENCILLA DE ORGANIZARTE</div>
+        <div class="workflow-step"><span class="step-number">01</span><div><h2>Registra lo que necesitas hacer</h2><p>Añade un título y los detalles de tu tarea.</p></div></div>
+        <div class="workflow-step"><span class="step-number">02</span><div><h2>Destaca lo importante</h2><p>Identifica tus prioridades entre los pendientes.</p></div></div>
+        <div class="workflow-step"><span class="step-number finished">✓</span><div><h2>Guarda tus avances</h2><p>Completa una tarea y consúltala cuando quieras.</p></div></div>
+        <div class="workflow-end">PENDIENTE <span aria-hidden="true">────→</span> COMPLETADA</div>
+    </div>
+</section>
+<section class="home-links" aria-label="Accesos">
+    <a href="{% url 'tareas' %}"><span class="section-number">01 /</span><h2>Pendientes <span aria-hidden="true">↗</span></h2><p>Consulta las tareas que tienes por hacer.</p></a>
+    <a href="{% url 'crear_tarea' %}"><span class="section-number">02 /</span><h2>Nueva tarea <span aria-hidden="true">↗</span></h2><p>Registra una idea antes de que se te olvide.</p></a>
+    <a href="{% url 'tareas_completadas' %}"><span class="section-number">03 /</span><h2>Completadas <span aria-hidden="true">↗</span></h2><p>Revisa tus tareas terminadas y sus detalles.</p></a>
 </section>
 {% endblock %}

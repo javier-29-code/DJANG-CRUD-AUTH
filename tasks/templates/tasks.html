@@ -1,42 +1,19 @@
 {% extends "base.html" %}
-
-{% block title %}Tareas pendientes{% endblock %}
-
+{% block title %}Pendientes · Gestor de tareas{% endblock %}
 {% block content %}
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-    <div>
-        <h1>Tareas pendientes</h1>
-        <p class="text-secondary mb-0">
-            Usuario: {{ user.username }}
-        </p>
-    </div>
-
-    <a class="btn btn-primary" href="{% url 'crear_tarea' %}">
-        Crear nueva tarea
-    </a>
-</div>
-
-<div class="list-group">
+<div class="page-heading"><div><p class="eyebrow">MIS TAREAS</p><h1>Pendientes <span class="total-count">{{ tareas|length }}</span></h1><p class="subtitle">Organiza tu trabajo y decide cuál será tu próximo paso.</p></div><a class="btn btn-primary" href="{% url 'crear_tarea' %}"><span aria-hidden="true">＋</span> Nueva tarea</a></div>
+<section class="task-panel" aria-label="Listado de tareas">
+    <div class="panel-bar"><div class="list-tabs"><a class="selected" href="{% url 'tareas' %}">Pendientes</a><a class="" href="{% url 'tareas_completadas' %}">Completadas</a></div><span class="panel-owner">{{ user.username }}</span></div>
+    {% if tareas %}<div class="table-heading"><span>TAREA</span><span>ESTADO</span><span>CREACIÓN</span><span></span></div>{% endif %}
     {% for tarea in tareas %}
-        <a href="{% url 'detalle_tarea' tarea.id %}"
-           class="list-group-item list-group-item-action p-4">
-
-            <div class="d-flex flex-wrap align-items-center gap-2">
-                <h2 class="h5 mb-0">{{ tarea.title }}</h2>
-
-                {% if tarea.important %}
-                    <span class="badge text-bg-warning">Importante</span>
-                {% endif %}
-            </div>
-
-            <p class="text-secondary mt-2 mb-0">
-                {{ tarea.description|default:"Sin descripción" }}
-            </p>
-        </a>
+    <a class="task-item" href="{% url 'detalle_tarea' tarea.id %}">
+        <div class="task-main"><span class="status-symbol " aria-hidden="true"></span><div class="task-description"><h2>{{ tarea.title }}{% if tarea.important %}<span class="priority">Importante</span>{% endif %}</h2><p>{{ tarea.description|default:"Sin descripción"|truncatechars:130 }}</p></div></div>
+        <span class="state-label ">Pendiente</span>
+        <time class="task-date">{{ tarea.created|date:"d/m/Y" }}</time><span class="item-arrow" aria-hidden="true">↗</span>
+    </a>
     {% empty %}
-        <div class="alert alert-info">
-            No tienes tareas pendientes. Puedes crear una con el botón superior.
-        </div>
+    <div class="empty-state"><span class="empty-symbol" aria-hidden="true">＋</span><h2>Tu lista está despejada</h2><p>Crea una tarea para empezar a organizar tus pendientes.</p><a class="btn btn-outline-secondary" href="{% url 'crear_tarea' %}">Crear una tarea</a></div>
     {% endfor %}
-</div>
+    <div class="panel-foot">{{ tareas|length }} tarea{{ tareas|length|pluralize:"s" }} en esta lista</div>
+</section>
 {% endblock %}
